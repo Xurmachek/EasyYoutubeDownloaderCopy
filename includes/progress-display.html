@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Easy YouTube Video Downloader</title>
+    <style>
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: transparent;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+      }
+
+      #main-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes progressFill {
+        0% {
+          width: 0%;
+        }
+        to {
+          width: var(--progress-width);
+        }
+      }
+
+      
+      @media (max-width: 480px) {
+        .container {
+          padding: 12px;
+        }
+
+        .dashboard-card {
+          padding: 16px !important;
+        }
+
+        .progress-text {
+          font-size: 13px !important;
+        }
+
+        .download-btn {
+          padding: 12px 20px !important;
+          font-size: 14px !important;
+        }
+      }
+
+      
+      body.notification-mode {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+      }
+      body.notification-mode #main-container {
+        align-items: flex-start;
+        height: auto;
+        min-height: 100%;
+      }
+      body.notification-mode .dashboard-card {
+        flex-direction: column !important;
+        gap: 12px !important;
+        padding: 16px !important;
+        min-height: 0 !important;
+        height: auto !important;
+      }
+      
+      body.notification-mode .dashboard-card > div:first-child {
+        display: none !important;
+      }
+      body.notification-mode #right-panel {
+        
+        display: none !important;
+      }
+      body.notification-mode #download-status-section,
+      body.notification-mode #processing-status-section {
+        padding: 12px 14px !important;
+      }
+      body.notification-mode h2 {
+        font-size: 16px !important;
+      }
+      body.notification-mode #download-progress-text,
+      body.notification-mode #processing-status-text {
+        font-size: 13px !important;
+      }
+
+      
+      #processing-status-section {
+        --c-prepare: #94a3b8;
+        --c-download: #3b82f6;
+        --c-convert: #8b5cf6;
+        --c-done: #16a34a;
+        --c-warn: #d97706;
+        --c-error: #dc2626;
+        margin: auto 0;
+        padding: 16px 18px;
+        border-radius: 12px;
+        border: 1px solid #eceef1;
+        background: #fff;
+        
+        border-color: color-mix(in srgb, var(--accent) 18%, #eceef1);
+        background: color-mix(in srgb, var(--accent) 4%, #fff);
+        transition: background-color 0.4s ease, border-color 0.4s ease;
+      }
+      [data-phase="prepare"]  { --accent: var(--c-prepare); }
+      [data-phase="download"] { --accent: var(--c-download); }
+      [data-phase="convert"]  { --accent: var(--c-convert); }
+      [data-phase="done"]     { --accent: var(--c-done); }
+      [data-phase="warn"]     { --accent: var(--c-warn); }
+      [data-phase="error"]    { --accent: var(--c-error); }
+
+      .pd-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .pd-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--accent);
+        transition: background-color 0.4s ease;
+      }
+      #processing-status-text {
+        flex: 1;
+        margin: 0;
+        color: #1a1a1a;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      #pd-percent {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .pd-bar {
+        height: 6px;
+        border-radius: 999px;
+        background: #eceef1;
+        overflow: hidden;
+      }
+      .pd-bar-fill {
+        position: relative;
+        height: 100%;
+        width: 0;
+        border-radius: inherit;
+        background: var(--accent);
+        overflow: hidden;
+        transition: width 0.4s ease, background-color 0.4s ease;
+      }
+      [data-phase="download"] .pd-bar-fill::after,
+      [data-phase="convert"] .pd-bar-fill::after,
+      [data-phase="warn"] .pd-bar-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+        animation: pd-sheen 1.8s ease-in-out infinite;
+      }
+      [data-phase="download"] .pd-dot,
+      [data-phase="convert"] .pd-dot,
+      [data-phase="warn"] .pd-dot,
+      [data-phase="prepare"] .pd-dot { animation: pd-breathe 1.6s ease-in-out infinite; }
+      
+      [data-phase="prepare"] .pd-bar-fill { width: 28% !important; animation: pd-slide 1.4s ease-in-out infinite; }
+
+      #processing-details { margin-top: 10px; color: #606060; font-size: 12px; line-height: 1.45; }
+      .pd-eta { margin-top: 2px; color: #8a8f98; font-size: 11px; }
+      .pd-eta:empty, .pd-actions:empty { display: none; }
+      .pd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .pd-btn {
+        padding: 5px 12px;
+        border: 1px solid #d8dbe0;
+        border-radius: 6px;
+        background: #fff;
+        color: #4a4f57;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+      .pd-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .pd-btn:disabled { opacity: 0.6; cursor: default; }
+      .pd-btn-cancel:not(:disabled):hover { color: var(--c-error); border-color: var(--c-error); }
+      .pd-btn-ok { color: var(--c-done); border-color: var(--c-done); }
+
+      [data-phase="error"] #processing-status-text { color: var(--accent); }
+      [data-phase="error"] #processing-details { color: #333; }
+
+      @keyframes pd-sheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+      @keyframes pd-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes pd-slide { from { margin-left: -28%; } to { margin-left: 100%; } }
+      @media (prefers-reduced-motion: reduce) {
+        #processing-status-section *, #processing-status-section *::after { animation: none !important; }
+        [data-phase="prepare"] .pd-bar-fill { margin-left: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main-container"></div>
+    <script src="persistent-storage.js"></script>
+    <script src="progress-display.js"></script>
+  </body>
+</html>

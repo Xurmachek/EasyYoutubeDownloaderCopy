@@ -1,0 +1,147 @@
+Manifest-Version: 1.0
+
+Name: background.html
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: aONZCUC76Ozqm8bvVurrJ2ToC18=
+SHA256-Digest: eQJLtMaBICGOMeskEc/NbKQtzyNdexpXElxP0gzUTKQ=
+
+Name: manifest.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ouT1K7/LO76BRkJ6JcB+mW5tHfQ=
+SHA256-Digest: THmvzj26z5vkGjUfbpIZs0BSYr8i87Ypn86yKJEl4Lg=
+
+Name: icons/icon32.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 6+5IKE8DzQjExYYwizT0ehVcubs=
+SHA256-Digest: yNDVJg7F9DFI6zdW5IWZsm/GSQMJvDs7+ZxOarNTeDU=
+
+Name: icons/16.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Vn1MczEbvFlR3TKwvW0aRZzkkmQ=
+SHA256-Digest: dwuCGKx/CnHmU9tyfDwhpTtYi01xdUJ3hVdz4CxU9wY=
+
+Name: icons/icon.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: J/rnaekjkgFP3yZfRmlOny2kcIc=
+SHA256-Digest: PQrtuevHTdrYcpzuUt4qtP/NL6ZNzXysm3wa5iiCTsQ=
+
+Name: icons/icon64.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 5XVjR68kPjLHn7DHEEPG3j/qrbM=
+SHA256-Digest: pHVbtm94YDTyZCdz6moanmnJ2bDahNizsABA6z+Yjkg=
+
+Name: icons/closeBtn.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7668CGj+4VXKL4xG5TvpI5/tSC8=
+SHA256-Digest: RTEXseSRO2A87cw9YBipgM15w6AOt0BMIsRrU36w7H0=
+
+Name: lib/libav-6.8.8.0-h264-aac-mp3.wasm.wasm
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: IixqQlBxgbXpDawQz/AwNmGSQmY=
+SHA256-Digest: FhlyPtl8GfRWH3RFI350sUAkdMPKkscTn+Z9bVJ3geY=
+
+Name: lib/libav-6.8.8.0-h264-aac-mp3.wasm.mjs
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: p0lVRrPAJ7PFwtlLeeJm7mCK8Hs=
+SHA256-Digest: K8ybzliSdQc+YnThN8G+IgGcPpQ8hTE+d2OFbUzB1qc=
+
+Name: options/options.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 9yiAykTB2JzwR0yI+kvl+7Al0n0=
+SHA256-Digest: SsM3sR7oHxqH3ngrUPVkSnUt46SUdfB4hK1LavdirTU=
+
+Name: options/options.html
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: YxCG0ZESvLIi7A2Y/jxAPUNykJ4=
+SHA256-Digest: ON8tWDvDuD1OHRAGIPipIKsHfbc0WtOkeDYKRQFKzDc=
+
+Name: options/images/sshot-1.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rO+7NWCgCOm+Q5lOdRmOGlZAMt8=
+SHA256-Digest: vMjAzgrQYTNR2z9O7xB7If/Hs8lOECMz6IJDBDlmqO4=
+
+Name: popup/jquery.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 0cZwTpTv4tRl/BYbY4HhJ9NazYE=
+SHA256-Digest: u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=
+
+Name: popup/popup.html
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: c4m+c4L/cm5gfjPZm4iy9SwunL4=
+SHA256-Digest: mB7qYrnFeuPHW4gm5u09iEe6GBzF7zWilDiYClZKn90=
+
+Name: popup/bootstrap.min.css
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7Ba9Gb9K6bwuIzasQJpQO7varK0=
+SHA256-Digest: YvdLHPgkqJ8DVUxjjnGVlMMJtNimJ6dYkowFFvp4kKs=
+
+Name: popup/popup.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 1gDDU6fibsUWzJ/LJHin1hkqXL0=
+SHA256-Digest: trDw6K1RapUHAjjfZ7AnLdLW2EsVxcB5HHEX6rgxoYk=
+
+Name: includes/hls_worker_v2.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Nuu+lLBXRL32OBUlvbKYE7FGoIQ=
+SHA256-Digest: BxuWQADCMWNN5Em2OpTjJagsw9qu5A3dhns6+mBqrnc=
+
+Name: includes/background.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: uiaZ2LUD8GyGi4B3iCCo9Pqt0AE=
+SHA256-Digest: k9HtNE+ey3kk7AjfuQfgWBBawLVBCi/5mDe5u7/qJpk=
+
+Name: includes/notification.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: o65mhUEa7JRT5fY0RvJxaF6vmJc=
+SHA256-Digest: aTn8xZgBACRGNP6DALs1F3KZ6JAmd43WRpDYfIXderA=
+
+Name: includes/persistent-storage.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: twm/kNFZaZe6xtiHTADXqh+X0vE=
+SHA256-Digest: UWulWADye77Z1+23D1OaT24Syxou9wVPG4F1uX129rM=
+
+Name: includes/progress-display.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: ppgFWogevEVxgAeQDdsdwn3/xGI=
+SHA256-Digest: 0OgGXXg8WVIHWdVgiOOmE7TREKx8lmuaPFBvrjmL39E=
+
+Name: includes/common.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: rpX0ebFYk/o2P9wxbmfDxDQ1hsA=
+SHA256-Digest: BuWhgIlVLSjTdqiARS14cr54LWn6Sq3OyMLf+ADeT2s=
+
+Name: includes/progress-display.html
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: SQq1SfkOfDi+cWNaKrZP3R1JiFI=
+SHA256-Digest: TjxxIRvREO+4svuVlkoRw0yeNjEkfXnOTZY0t4oxa8s=
+
+Name: includes/purify.min.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: n0ADTT1mIwPg5xLEPrqDdoWL+Uo=
+SHA256-Digest: KdvRHbUkGfNAhivKG07QTVYUPMza4mpYMPAUBnO04Zo=
+
+Name: includes/youtube-video-downloader.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: HTJcdMdopc4D6jpyMl2qZFjnfvw=
+SHA256-Digest: i5uZp/k7Hb6iw9ROOMcq8jcYX7Q+RV12kfp1/0Vm6OA=
+
+Name: includes/sabr_downloader.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: zss6B0TW7KkJ5TGTsUv4NlczKZE=
+SHA256-Digest: bqDK9dxvOajjcq/nEPJwKFzDC98TrnHCw7cBZQAbDv8=
+
+Name: includes/youtube-video-downloader.css
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: eIaejQSRP41Lh4uhBil1RDn8QNM=
+SHA256-Digest: PsvBNm+AmCLFlfFVfyUoluKA3tOiqX6PKOCWGyqXUSM=
+
+Name: includes/ui.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: wAemV4pK30gF1tvBNUSP8jou6N8=
+SHA256-Digest: A4qvk5nbUIOfUJiCfTExyDz/dOmcNgIdyELReIgKrFI=
+
+Name: mozilla-recommendation.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: mBQYUFnOCa3iuzUtCWaAHw6k5aw=
+SHA256-Digest: TIzSt5qJd93zCRkrX+hE7fsTiPP86o55AohdjJhs41k=
+
